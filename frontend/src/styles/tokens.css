@@ -1,0 +1,542 @@
+/* ==========================================================================
+   Nonlinear Equation Solver · Design System Tokens & Base Primitives
+   Single Source of Truth for Colors, Typography, Popover Hints,
+   Tabular Numeric Utilities, and Classroom Presentation Mode.
+
+   STRICT CONSTRAINTS:
+   1. Light mode ONLY (#FFFFFF canvas, #F4F4F5 capsule surface, #0A0A0A ink).
+   2. ZERO gradients — solid flat colors only.
+   3. High-contrast accents reserved for focus, status, and convergence bars.
+   ========================================================================== */
+
+:root {
+  color-scheme: light only;
+
+  /* ------------------------------------------------------------------------
+     1. Font Stacks (Swiss Editorial + Technical Matrix)
+     ------------------------------------------------------------------------ */
+  --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont,
+    'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei',
+    sans-serif;
+  --font-editorial: 'Instrument Serif', 'Newsreader', 'Playfair Display',
+    Georgia, 'Songti SC', 'Noto Serif SC', serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'SFMono-Regular',
+    'Cascadia Code', ui-monospace, Menlo, Consolas, monospace;
+
+  /* ------------------------------------------------------------------------
+     2. Solid Color Tokens (Light Mode Only · Zero Gradients)
+     ------------------------------------------------------------------------ */
+  /* Surfaces */
+  --bg-canvas: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-surface: #f5f5f7;
+  --bg-surface-hover: #ebebef;
+  --bg-surface-active: #dcdce2;
+  --bg-inverted: #141416;
+  --bg-inverted-hover: #2c2c30;
+  --bg-backdrop: rgba(10, 10, 10, 0.28);
+
+  /* Ink / Typography */
+  --ink-primary: #111113;
+  --ink-secondary: #52525b;
+  --ink-muted: #71717a;
+  --ink-editorial-muted: #a1a1aa;
+  --ink-inverted: #ffffff;
+
+  /* Borders (Flatter, softer neutral hairlines) */
+  --border-subtle: #ececf0;
+  --border-default: #dcdce2;
+  --border-strong: #3f3f46;
+  --border-width-default: 1px;
+  --border-width-strong: 1.5px;
+
+  /* High-Contrast Single Accents (Focus, Status & Convergence Bars ONLY) */
+  --accent-focus: #0047ff;
+  --accent-focus-tint: #eff4ff;
+  --accent-success: #059669;
+  --accent-success-tint: #ecfdf5;
+  --accent-danger: #e11d48;
+  --accent-danger-tint: #fff1f2;
+  --accent-warn: #d97706;
+  --accent-warn-tint: #fffbeb;
+
+  /* ------------------------------------------------------------------------
+     3. Typography Scale & Contrast Hierarchy
+     ------------------------------------------------------------------------ */
+  --presentation-scale: 1;
+
+  --text-editorial-kicker: clamp(1.25rem, 2.2vw, 1.75rem);
+  --text-hero: clamp(2.125rem, 4.2vw, 3.25rem);
+  --text-root-display: clamp(1.75rem, 3vw, 2.45rem);
+  --text-section: 1.25rem;
+  --text-formula: 1.375rem;
+  --text-formula-input: 1.5rem;
+  --text-body: 0.9375rem;
+  --text-matrix: 0.875rem;
+  --text-ui: 0.875rem;
+  --text-label: 0.75rem;
+  --text-popover-heading: 0.6875rem;
+  --text-popover-item: 0.8125rem;
+  --text-popover-pill: 0.75rem;
+
+  --leading-hero: 1.06;
+  --leading-editorial: 1.22;
+  --leading-body: 1.55;
+  --leading-matrix: 1.45;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-black: 800;
+
+  --tracking-hero: -0.04em;
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0em;
+  --tracking-label: 0.08em;
+
+  /* ------------------------------------------------------------------------
+     4. Radii, Elevation & Layout Geometry
+     ------------------------------------------------------------------------ */
+  --radius-pill: 9999px;
+  --radius-modal: 24px;
+  --radius-card: 18px;
+  --radius-popover: 14px;
+  --radius-control: 10px;
+  --radius-bar: 2px;
+
+  --shadow-pill: 0 1px 3px rgba(10, 10, 10, 0.03);
+  --shadow-popover: 0 8px 24px rgba(10, 10, 10, 0.07),
+    0 1px 3px rgba(10, 10, 10, 0.04);
+  --shadow-modal: 0 18px 48px rgba(10, 10, 10, 0.11),
+    0 2px 8px rgba(10, 10, 10, 0.04);
+  --shadow-focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--accent-focus);
+
+  --sidebar-width: 272px;
+  --workspace-max-width: 780px;
+  --topbar-height: 56px;
+  --input-pill-min-height: 58px;
+  --input-action-size: 38px;
+  --composer-input-min-height: 44px;
+  --composer-pill-height: 32px;
+
+  /* Z-Index Layers */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-sidebar: 30;
+  --z-popover: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  /* ------------------------------------------------------------------------
+     5. Motion Timings (CSS Complement to motion/react Springs)
+     ------------------------------------------------------------------------ */
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 140ms;
+  --duration-normal: 240ms;
+  --duration-editorial: 420ms;
+}
+
+/* ==========================================================================
+   6. Classroom Presentation Mode ([data-presentation="true"])
+      1.4x–1.8x typographic & control scaling + ultra-high contrast borders
+      and weight boost for back-row classroom projection legibility.
+   ========================================================================== */
+
+:root[data-presentation="true"],
+[data-presentation="true"] {
+  --presentation-scale: 1.5;
+
+  /* 1.4x–1.8x Enlarged Typography */
+  --text-editorial-kicker: clamp(1.75rem, 3vw, 2.5rem);
+  --text-hero: clamp(3rem, 5.5vw, 4.75rem);
+  --text-root-display: clamp(2.5rem, 4vw, 3.45rem);
+  --text-section: 1.75rem;
+  --text-formula: 2.25rem;
+  --text-formula-input: 2.25rem;
+  --text-body: 1.375rem;
+  --text-matrix: 1.3125rem;
+  --text-ui: 1.25rem;
+  --text-label: 0.9375rem;
+  --text-popover-heading: 0.78125rem;
+  --text-popover-item: 0.9375rem;
+  --text-popover-pill: 0.875rem;
+
+  /* Readable High-Contrast Ink with Softer Flat Borders */
+  --ink-secondary: #3f3f46;
+  --ink-muted: #52525b;
+  --ink-editorial-muted: #71717a;
+  --border-subtle: #e2e2e7;
+  --border-default: #c8c8d0;
+  --border-strong: #52525b;
+  --border-width-default: 1px;
+  --border-width-strong: 1.5px;
+
+  /* Weight Boost for Projection Optics */
+  --weight-regular: 500;
+  --weight-medium: 600;
+  --weight-semibold: 700;
+  --weight-bold: 800;
+
+  /* Expanded Stage Geometry */
+  --workspace-max-width: 1120px;
+  --topbar-height: 76px;
+  --input-pill-min-height: 84px;
+  --input-action-size: 54px;
+  --composer-input-min-height: 60px;
+  --composer-pill-height: 40px;
+
+  --shadow-focus-ring: 0 0 0 3px #ffffff, 0 0 0 6px var(--accent-focus);
+}
+
+[data-presentation="true"] [data-hide-in-presentation="true"] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   7. Base Document Reset (Pure White Canvas, Crisp Anti-Aliasing)
+   ========================================================================== */
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--accent-focus);
+  color: var(--ink-inverted);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus-ring);
+}
+
+/* ==========================================================================
+   8. Editorial & Tabular Monospace Utility Classes
+   ========================================================================== */
+
+.font-editorial {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-editorial);
+  letter-spacing: -0.01em;
+}
+
+.font-hero {
+  font-family: var(--font-sans);
+  font-size: var(--text-hero);
+  font-weight: var(--weight-black);
+  line-height: var(--leading-hero);
+  letter-spacing: var(--tracking-hero);
+  color: var(--ink-primary);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: 'tnum' 1, 'lnum' 1, 'zero' 1;
+}
+
+.numeric-cell {
+  font-family: var(--font-mono);
+  font-size: var(--text-matrix);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-matrix);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: 'tnum' 1, 'lnum' 1, 'zero' 1;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.label-kicker {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   9. Core Surface & Convergence Primitives (Strictly Flat Solid Colors)
+   ========================================================================== */
+
+.surface-capsule {
+  background-color: var(--bg-surface);
+  border: var(--border-width-default) solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+}
+
+.pill-input-shell {
+  background-color: var(--bg-elevated);
+  border: 3px solid #03A9F4;
+  border-radius: 24px;
+  min-height: var(--input-pill-min-height);
+  box-shadow: var(--shadow-pill);
+  transition: border-color var(--duration-fast) var(--ease-snappy),
+    box-shadow var(--duration-fast) var(--ease-snappy);
+}
+
+.pill-input-shell:focus-within {
+  border-color: #03A9F4;
+  box-shadow: var(--shadow-pill);
+}
+
+/* Strip ALL inner focus outlines/rings/borders so ONLY the outermost composer border is visible */
+.pill-input-shell input:focus,
+.pill-input-shell input:focus-visible,
+.pill-input-shell textarea:focus,
+.pill-input-shell textarea:focus-visible,
+.pill-input-shell math-field:focus,
+.pill-input-shell math-field:focus-visible,
+.pill-input-shell math-field:focus-within {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.btn-primary-solid {
+  background-color: var(--bg-inverted);
+  color: var(--ink-inverted);
+  border: var(--border-width-default) solid var(--bg-inverted);
+  border-radius: var(--radius-pill);
+  font-weight: var(--weight-semibold);
+  transition: background-color var(--duration-fast) var(--ease-snappy),
+    transform var(--duration-fast) var(--ease-snappy);
+}
+
+.btn-primary-solid:hover:not(:disabled) {
+  background-color: var(--bg-inverted-hover);
+}
+
+.btn-primary-solid:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn-primary-solid:disabled {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--bg-surface-hover);
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+
+/* Matrix Panel Residual Convergence Bar (Hardware-Accelerated scaleX) */
+.convergence-bar-track {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-bar);
+  overflow: hidden;
+}
+
+[data-presentation="true"] .convergence-bar-track {
+  height: 10px;
+  border: 1px solid var(--border-subtle);
+}
+
+.convergence-bar-fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--accent-success);
+  border-radius: var(--radius-bar);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.convergence-bar-fill[data-status="DIVERGED"],
+.convergence-bar-fill[data-status="ZERO_DERIVATIVE"],
+.convergence-bar-fill[data-status="ZERO_DENOMINATOR"] {
+  background-color: var(--accent-danger);
+}
+
+.convergence-bar-fill[data-status="MAX_ITER"] {
+  background-color: var(--accent-warn);
+}
+
+/* ==========================================================================
+   10. Native HTML popover="hint" & CSS Anchor Positioning
+       Replaces cluttered gray inline comments with on-demand high-contrast
+       tooltips. Includes graceful fallback for browsers without popover="hint"
+       or CSS Anchor Positioning.
+   ========================================================================== */
+
+[popover="hint"],
+.hint-popover {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 24px));
+  white-space: normal;
+  background-color: var(--bg-inverted);
+  color: var(--ink-inverted);
+  border: var(--border-width-default) solid var(--border-strong);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-popover);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.45;
+  text-align: left;
+  z-index: var(--z-popover);
+
+  /* Entry / Exit Animation */
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+  transition: opacity var(--duration-fast) var(--ease-snappy),
+    transform var(--duration-fast) var(--ease-snappy),
+    overlay var(--duration-fast) allow-discrete,
+    display var(--duration-fast) allow-discrete;
+}
+
+[data-presentation="true"] [popover="hint"],
+[data-presentation="true"] .hint-popover {
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 0.75rem 1rem;
+  font-size: 1.0625rem;
+}
+
+[popover="hint"]:popover-open,
+.hint-popover:popover-open,
+.hint-popover[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  [popover="hint"]:popover-open,
+  .hint-popover:popover-open,
+  .hint-popover[data-open="true"] {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+}
+
+/* CSS Anchor Positioning (Progressive Enhancement) */
+@supports (position-area: top span-all) {
+  [popover="hint"][data-anchored="true"],
+  .hint-popover[data-anchored="true"] {
+    position: fixed;
+    inset: auto;
+    position-area: top span-all;
+    justify-self: anchor-center;
+    margin-bottom: 8px;
+    position-try-fallbacks: flip-block, flip-inline;
+  }
+
+  [popover="hint"][data-anchored="true"][data-placement="bottom"],
+  .hint-popover[data-anchored="true"][data-placement="bottom"] {
+    position-area: bottom span-all;
+    justify-self: anchor-center;
+    margin-top: 8px;
+    margin-bottom: 0;
+  }
+
+  [popover="hint"][data-anchored="true"][data-placement="right"],
+  .hint-popover[data-anchored="true"][data-placement="right"] {
+    position-area: span-all right;
+    align-self: anchor-center;
+    margin-left: 8px;
+    margin-bottom: 0;
+  }
+}
+
+/* Click / Focus Trigger Badge for Hint Popovers */
+.hint-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface);
+  color: var(--ink-secondary);
+  border: var(--border-width-default) solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  cursor: help;
+  transition: background-color var(--duration-fast) var(--ease-snappy),
+    color var(--duration-fast) var(--ease-snappy),
+    border-color var(--duration-fast) var(--ease-snappy);
+}
+
+.hint-trigger:hover,
+.hint-trigger:focus-visible {
+  background-color: var(--bg-inverted);
+  color: var(--ink-inverted);
+  border-color: var(--bg-inverted);
+}
+
+[data-presentation="true"] .hint-trigger {
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   11. MathLive Seamless Light-Mode & Presentation-Mode Integration
+   ========================================================================== */
+
+math-field {
+  --hue: 223;
+  --caret-color: var(--accent-focus);
+  --selection-background-color: var(--accent-focus-tint);
+  --selection-color: var(--ink-primary);
+  --contains-highlight-background-color: var(--bg-surface);
+  --text-font-family: var(--font-sans);
+  background: transparent;
+  color: var(--ink-primary);
+  font-size: var(--text-formula);
+  border: none;
+  outline: none;
+  width: 100%;
+}
+
+math-field::part(virtual-keyboard-toggle) {
+  color: var(--ink-secondary);
+}
+
+math-field::part(menu-toggle) {
+  display: none;
+}
+
+.pill-input-shell math-field {
+  font-size: var(--text-formula-input);
+  line-height: 1.25;
+}
+
+.pill-input-shell math-field::part(container) {
+  min-height: var(--composer-input-min-height);
+  padding: 0;
+  align-items: center;
+}
+
+.pill-input-shell math-field::part(content) {
+  padding: 0;
+}
+
+/* ==========================================================================
+   12. Reduced Motion Accessibility
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,31 @@
+# Local reference & temporary files
+/.snowman/
+/.snowman.*
+temp/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+*.local
+.vite/
+
+# Python / Backend
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+
+# Environment & runtime data
+.env
+.env.*
+!.env.example
+key.txt
+*.pem
+*.key
+backend/data/
+
+# OS & Editor
+.DS_Store
+Thumbs.db

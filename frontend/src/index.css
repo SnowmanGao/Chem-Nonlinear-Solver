@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Custom thin flat scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+/* MathLive keyboard z-index above modals/popovers & hide duplicate inner toggle */
+math-field::part(virtual-keyboard-toggle) {
+  display: none;
+}
+
+.ML__keyboard {
+  z-index: 80 !important;
+}
+
+/* Protect rendered static LaTeX from inherited uppercase / letter-spacing / color overrides */
+.ML__latex {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  font-style: normal;
+  color: inherit;
+}
+
+.ML__latex .ML__base {
+  cursor: inherit;
+}
+
+/* Converged root number flash on solve completion */
+@keyframes root-number-flash {
+  0%,
+  100% {
+    color: var(--ink-primary);
+    transform: scale(1);
+    opacity: 1;
+  }
+  12%,
+  36%,
+  60% {
+    color: var(--accent-focus);
+    transform: scale(1.045);
+    opacity: 0.35;
+  }
+  24%,
+  48%,
+  72% {
+    color: var(--accent-success);
+    transform: scale(1.02);
+    opacity: 1;
+  }
+}
+
+.root-number-flash {
+  display: inline-block;
+  transform-origin: left center;
+  animation: root-number-flash 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
